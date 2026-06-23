@@ -1,0 +1,62 @@
+{
+  "model_type": "xgboost",
+  "trained_at": "2026-06-17T03:22:51.498754+00:00",
+  "n_train_rows": 140806,
+  "n_test_rows": 18238,
+  "holdout_strategy": "temporal_last_12_days",
+  "metrics": {
+    "random_forest": {
+      "mae_min": 2.83,
+      "rmse_min": 4.353,
+      "r2": 0.9964
+    },
+    "xgboost": {
+      "mae_min": 2.127,
+      "rmse_min": 3.529,
+      "r2": 0.9976
+    },
+    "selected": {
+      "mae_min": 2.127,
+      "rmse_min": 3.529,
+      "r2": 0.9976
+    }
+  },
+  "train_seconds": {
+    "random_forest": 39.59,
+    "xgboost": 4.91
+  },
+  "top_feature_importances": {
+    "mode_walk": 0.6715,
+    "mode_bus": 0.0599,
+    "mode_mixed": 0.0547,
+    "mode_bike": 0.0464,
+    "mode_car": 0.0407,
+    "mode_metro": 0.033,
+    "distance_km": 0.0318,
+    "route_freq": 0.0247
+  },
+  "feature_columns": [
+    "hour",
+    "minute_bucket",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "is_holiday",
+    "is_special_event",
+    "weather_code",
+    "temperature_celsius",
+    "distance_km",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "route_freq",
+    "mode_car",
+    "mode_bike",
+    "mode_metro",
+    "mode_bus",
+    "mode_walk",
+    "mode_mixed"
+  ],
+  "version": "v1.0.0"
+}

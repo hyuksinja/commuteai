@@ -1,0 +1,18 @@
+DEBUG:tzlocal:Looking up time zone info from registry
+INFO:     Started server process [63796]
+INFO:     Waiting for application startup.
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Added job "collect_traffic_snapshot" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>.<lambda>" to job store "default"
+INFO:apscheduler.scheduler:Scheduler started
+DEBUG:apscheduler.scheduler:Looking for jobs to run
+INFO:commuteai:Background jobs started: traffic_collector every 15 min, analytics_aggregator daily at 00:10
+INFO:     Application startup complete.
+DEBUG:apscheduler.scheduler:Next wakeup is due at 2026-06-23 17:14:55.316116+05:30 (in 899.995796 seconds)
+ERROR:    [Errno 10048] error while attempting to bind on address ('127.0.0.1', 8000): only one usage of each socket address (protocol/network address/port) is normally permitted
+INFO:     Waiting for application shutdown.
+INFO:apscheduler.scheduler:Scheduler has been shut down
+DEBUG:apscheduler.scheduler:Looking for jobs to run
+DEBUG:apscheduler.scheduler:No jobs; waiting until a job is added
+INFO:     Application shutdown complete.

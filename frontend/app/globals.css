@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0d12;
+  --surface: #12161f;
+  --surface-2: #1a2030;
+  --edge: #232a3b;
+}
+
+html, body {
+  background: var(--bg);
+  color: #f4f6fa;
+}
+
+* {
+  border-color: var(--edge);
+}
+
+.dot-pulse {
+  animation: pulse2 1.8s ease-in-out infinite;
+}
+@keyframes pulse2 {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.fade-in {
+  animation: fadeIn 0.35s ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.flap-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1c2333 0%, #131826 100%);
+  border: 1px solid #2a3146;
+  border-radius: 6px;
+  width: 1.05em;
+  height: 1.4em;
+  margin: 0 1px;
+  position: relative;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 6px rgba(0, 0, 0, 0.35);
+  animation: flapDrop 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.flap-tile::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.45);
+}
+@keyframes flapDrop {
+  from { transform: rotateX(-90deg); opacity: 0; }
+  to { transform: rotateX(0deg); opacity: 1; }
+}
+.flap-gap {
+  display: inline-block;
+  width: 0.35em;
+}
+
+.signal-line {
+  background: linear-gradient(90deg, #ff5470, #ffb23e, #2fe08a);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .dot-pulse, .fade-in, .flap-tile {
+    animation: none !important;
+  }
+}
+
+/* Visible keyboard focus */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #2fe08a;
+  outline-offset: 2px;
+}

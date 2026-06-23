@@ -1,0 +1,56 @@
+{
+  "feature_columns": [
+    "hour",
+    "minute_bucket",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "is_holiday",
+    "is_special_event",
+    "weather_code",
+    "temperature_celsius",
+    "distance_km",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "route_freq",
+    "mode_car",
+    "mode_bike",
+    "mode_metro",
+    "mode_bus",
+    "mode_walk",
+    "mode_mixed"
+  ],
+  "mode_list": [
+    "car",
+    "bike",
+    "metro",
+    "bus",
+    "walk",
+    "mixed"
+  ],
+  "weather_code": {
+    "clear": 0,
+    "rain": 1,
+    "overcast": 2
+  },
+  "route_freq_map": {
+    "koramangala__whitefield": 0.0671763788637106,
+    "whitefield__koramangala": 0.0671575161590503,
+    "indiranagar__electronic_city": 0.0673272805009934,
+    "hsr_layout__hebbal": 0.0672895550916727,
+    "marathahalli__mg_road": 0.0673398556374336,
+    "btm_layout__whitefield": 0.0667802620658434,
+    "jayanagar__indiranagar": 0.0673398556374336,
+    "rajajinagar__electronic_city": 0.0592666180428057,
+    "yelahanka__mg_road": 0.0673398556374336,
+    "hebbal__koramangala": 0.0673398556374336,
+    "electronic_city__koramangala": 0.0673398556374336,
+    "mg_road__whitefield": 0.0670003269535474,
+    "indiranagar__hsr_layout": 0.0673398556374336,
+    "btm_layout__hebbal": 0.0673398556374336,
+    "whitefield__electronic_city": 0.0666230728603405
+  },
+  "default_route_freq": 0.06672605094393246
+}
