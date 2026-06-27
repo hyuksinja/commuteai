@@ -10,8 +10,9 @@ import uuid
 
 from sqlalchemy import (
     Boolean, Column, Date, DateTime, Enum, Float, ForeignKey, Integer,
-    String, Time, UniqueConstraint, func,
+    String, Text, Time, UniqueConstraint, func,
 )
+from pgvector.sqlalchemy import Vector
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import relationship
 
@@ -194,4 +195,15 @@ class Analytics(Base):
     minutes_saved = Column(Float, nullable=False, default=0)
     on_time_rate = Column(Float)
     dominant_mode = Column(Enum(TransportMode, name="transport_mode"))
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class DocumentEmbedding(Base):
+    __tablename__ = "document_embeddings"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=gen_uuid)
+    source = Column(String(255), nullable=False)
+    text = Column(Text, nullable=False)
+    metadata_json = Column("metadata", JSONB)
+    embedding = Column(Vector(1536), nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

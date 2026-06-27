@@ -1,5 +1,5 @@
 import type {
-  AnalyticsResponse, CommuteOut, ForecastResponse, HistoryResponse,
+  AnalyticsResponse, AssistantResponse, CommuteOut, ForecastResponse, HistoryResponse,
   Place, PredictResponse, RecommendationResponse, TransportMode, UserOut,
 } from "./types";
 
@@ -120,6 +120,17 @@ export async function saveCommute(payload: {
   transport_mode: TransportMode; desired_arrival_time: string; is_default?: boolean;
 }): Promise<CommuteOut> {
   return request<CommuteOut>("/save-commute", { method: "POST", body: JSON.stringify(payload) }, true);
+}
+
+// ---------------------------------------------------------------------------
+// Assistant
+// ---------------------------------------------------------------------------
+export async function queryAssistant(question: string, topK = 5): Promise<AssistantResponse> {
+  return request<AssistantResponse>(
+    "/assistant/query",
+    { method: "POST", body: JSON.stringify({ question, top_k: topK, include_sources: true }) },
+    true,
+  );
 }
 
 // ---------------------------------------------------------------------------

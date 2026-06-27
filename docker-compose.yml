@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
       POSTGRES_DB: commuteai
@@ -26,12 +26,16 @@ services:
     env_file: ./backend/.env
     environment:
       DATABASE_URL: postgresql+psycopg2://commuteai:commuteai_dev_pw@postgres:5432/commuteai
+      VECTOR_STORE_URL: postgresql+psycopg2://commuteai:commuteai_dev_pw@postgres:5432/commuteai
+      VECTOR_STORE_API_KEY: ${VECTOR_STORE_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       MODEL_PATH: /models/xgboost_duration_model.joblib
       MODEL_METADATA_PATH: /models/model_metadata.json
     ports:
       - "8000:8000"
     volumes:
       - ./ml-pipeline/models:/models:ro
+      - ./docs:/docs:ro
 
   frontend:
     build: ./frontend

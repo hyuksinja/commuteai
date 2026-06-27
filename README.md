@@ -21,16 +21,61 @@ Key capabilities:
 
 ---
 
+## User Guide
+
+### What you can do
+
+- **Register and log in**: Create a personal account and log in using JWT-based authentication. This unlocks saved commutes, analytics, and history features.
+- **Predict travel duration**: Submit a route request to get an estimated travel time for the current or future trip. The backend returns a prediction based on the trained XGBoost model and live route data.
+- **Get departure recommendations**: Enter your destination, desired arrival time, and travel mode to receive the best departure minute. CommuteAI factors in traffic forecasts and route conditions to suggest when you should leave.
+- **Save and reuse commutes**: Store frequently used trips as named commutes so you can quickly request predictions or recommendations from the same origin/destination pair.
+- **View analytics**: See a dashboard with daily time saved, on-time rate, transport mode mix, and commute trends derived from your saved and completed journeys.
+- **Review history**: Browse past prediction requests and recommendation results, including confidence scores and whether you were predicted to arrive on time.
+
+### How it works
+
+1. **Route lookup**
+   - The app uses Google Maps Distance Matrix when available to fetch current distance and duration for a route.
+   - For local development or when map API access is unavailable, a physics-based mock fallback supplies route estimates.
+
+2. **Forecasting**
+   - CommuteAI generates multi-horizon travel time forecasts at +15, +30, +60, and +120 minutes.
+   - These forecasts help assess how route travel time may change before your intended departure.
+
+3. **Recommendation engine**
+   - The recommendation service combines route data, forecasts, weather, holidays, and the trained ML model.
+   - It returns the optimal departure timestamp, expected travel duration, confidence score, and alternate departure options.
+
+4. **Saved commutes and personalization**
+   - Saved commutes store your preferred travel mode, origin, destination, and arrival target.
+   - Registered users can reuse saved commutes to get faster results and track progress over time.
+
+5. **Analytics and history**
+   - The analytics dashboard aggregates your commute performance, showing metrics like predicted on-time rate, average delay, and transportation mix.
+   - History keeps a paginated log of prior predictions so you can compare outcomes and trust the model’s performance.
+
+### Where to start
+
+- Open the frontend at `http://localhost:3000` after running the app.
+- Use the landing page to register or log in.
+- Go to **Predict** to estimate travel duration for a new route.
+- Go to **Recommendation** to find the best departure time.
+- Save a commute from the recommendation screen to reuse it later.
+- Visit **Analytics** to check your commute performance and time saved.
+- Visit **History** to review previous predictions and recommendations.
+
+---
+
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Next.js 14 (App Router), TypeScript, Tailwind CSS, Recharts |
-| Backend API | FastAPI, Python 3.12, SQLAlchemy 2, JWT auth |
-| Database | PostgreSQL 16 |
-| ML model | XGBoost (MAE 2.13 min, R² 0.998) |
-| Background jobs | APScheduler (traffic collector + nightly analytics aggregator) |
-| Containerisation | Docker + Docker Compose |
+| Layer            | Technology                                                     |
+| ---------------- | -------------------------------------------------------------- |
+| Frontend         | Next.js 14 (App Router), TypeScript, Tailwind CSS, Recharts    |
+| Backend API      | FastAPI, Python 3.12, SQLAlchemy 2, JWT auth                   |
+| Database         | PostgreSQL 16                                                  |
+| ML model         | XGBoost (MAE 2.13 min, R² 0.998)                               |
+| Background jobs  | APScheduler (traffic collector + nightly analytics aggregator) |
+| Containerisation | Docker + Docker Compose                                        |
 
 ---
 
@@ -93,19 +138,19 @@ Full instructions: **[docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md)**
 
 All endpoints are prefixed with `/api/v1`.
 
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| POST | `/auth/register` | — | Create account |
-| POST | `/auth/login` | — | Get JWT token |
-| GET | `/users/me` | ✓ | Fetch profile |
-| PATCH | `/users/me` | ✓ | Update profile |
-| POST | `/predict` | optional | Predict travel duration |
-| POST | `/route` | — | Distance + duration lookup |
-| POST | `/forecast` | optional | Multi-horizon forecast |
-| GET | `/recommendation` | ✓ | Optimal departure time |
-| POST | `/save-commute` | ✓ | Save a named route |
-| GET | `/analytics` | ✓ | Daily rollup stats |
-| GET | `/history` | ✓ | Past prediction log |
+| Method | Path              | Auth     | Description                |
+| ------ | ----------------- | -------- | -------------------------- |
+| POST   | `/auth/register`  | —        | Create account             |
+| POST   | `/auth/login`     | —        | Get JWT token              |
+| GET    | `/users/me`       | ✓        | Fetch profile              |
+| PATCH  | `/users/me`       | ✓        | Update profile             |
+| POST   | `/predict`        | optional | Predict travel duration    |
+| POST   | `/route`          | —        | Distance + duration lookup |
+| POST   | `/forecast`       | optional | Multi-horizon forecast     |
+| GET    | `/recommendation` | ✓        | Optimal departure time     |
+| POST   | `/save-commute`   | ✓        | Save a named route         |
+| GET    | `/analytics`      | ✓        | Daily rollup stats         |
+| GET    | `/history`        | ✓        | Past prediction log        |
 
 Interactive docs (auto-generated from code): **http://localhost:8000/docs**
 

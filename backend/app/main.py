@@ -7,7 +7,7 @@ from apscheduler.triggers.cron import CronTrigger
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import analytics, auth, commute, forecast, history, predict, recommendation, route, users
+from app.api.routes import analytics, assistant, auth, commute, forecast, history, predict, recommendation, route, users
 from app.core.config import settings
 from app.jobs.analytics_aggregator import aggregate_day
 from app.jobs.traffic_collector import collect_traffic_snapshot
@@ -64,6 +64,7 @@ app.include_router(commute.router, prefix=settings.API_V1_PREFIX)
 app.include_router(recommendation.router, prefix=settings.API_V1_PREFIX)
 app.include_router(analytics.router, prefix=settings.API_V1_PREFIX)
 app.include_router(history.router, prefix=settings.API_V1_PREFIX)
+app.include_router(assistant.router, prefix=settings.API_V1_PREFIX)
 
 
 @app.get("/health", tags=["health"])

@@ -107,6 +107,17 @@ export interface HistoryResponse {
   items: HistoryItem[];
 }
 
+export interface AssistantSource {
+  source: string;
+  text: string;
+  similarity: number | null;
+}
+
+export interface AssistantResponse {
+  answer: string;
+  sources: AssistantSource[];
+}
+
 export interface UserOut {
   id: string;
   full_name: string;

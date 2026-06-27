@@ -7,6 +7,7 @@
 
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+CREATE EXTENSION IF NOT EXISTS vector;
 
 -- ----------------------------------------------------------------------------
 -- ENUM TYPES
@@ -181,6 +182,19 @@ CREATE TABLE IF NOT EXISTS analytics (
     UNIQUE (user_id, commute_id, period_date)
 );
 CREATE INDEX IF NOT EXISTS idx_analytics_user_period ON analytics (user_id, period_date);
+
+-- ----------------------------------------------------------------------------
+-- DOCUMENT EMBEDDINGS (RAG)
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS document_embeddings (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    source VARCHAR(255) NOT NULL,
+    text TEXT NOT NULL,
+    metadata JSONB,
+    embedding vector(1536) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_document_embeddings_embedding ON document_embeddings USING ivfflat (embedding vector_cosine_ops);
 
 -- ----------------------------------------------------------------------------
 -- updated_at auto-touch trigger (users, commutes)

@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, LayoutDashboard, Settings as SettingsIcon, Sparkles } from "lucide-react";
+import { BarChart3, LayoutDashboard, MessageSquareText, Settings as SettingsIcon, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/predict", label: "Predict", icon: Sparkles },
   { href: "/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/assistant", label: "Assistant", icon: MessageSquareText },
   { href: "/settings", label: "Settings", icon: SettingsIcon },
 ];
 

@@ -38,6 +38,13 @@ class Settings(BaseSettings):
     # --- Google Maps ---
     GOOGLE_MAPS_API_KEY: str = ""   # empty -> google_maps_service falls back to a physics-based mock
 
+    # --- OpenAI / RAG ---
+    OPENAI_API_KEY: str = ""
+    OPENAI_EMBEDDING_MODEL: str = "text-embedding-3-small"
+    OPENAI_LLM_MODEL: str = "gpt-3.5-turbo"
+    VECTOR_STORE_URL: str = ""
+    VECTOR_STORE_API_KEY: str = ""
+
     # --- ML model ---
     MODEL_PATH: str = "../ml-pipeline/models/xgboost_duration_model.joblib"
     MODEL_METADATA_PATH: str = "../ml-pipeline/models/model_metadata.json"
