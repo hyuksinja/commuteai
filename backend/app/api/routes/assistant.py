@@ -11,8 +11,13 @@ from app.db.models import Analytics, Commute, User
 from app.rag.client import embed_text
 from app.rag.db import query_document_embeddings
 from app.rag.llm import complete_prompt
+from app.rag.local_fallback import local_search, local_answer
 from app.rag.prompt import build_assistant_prompt
 from app.schemas.assistant import AssistantQueryRequest, AssistantResponse, AssistantSource
+
+import logging
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/assistant", tags=["assistant"])
 
@@ -64,38 +69,62 @@ def _build_user_context(db: Session, user: User | None) -> list[str]:
     return context
 
 
+def _try_openai_rag(
+    question: str, top_k: int, user_context: list[str], db: Session
+) -> tuple[str, list[dict]]:
+    """Attempt the full OpenAI-powered RAG pipeline. Raises on failure."""
+    question_embedding = embed_text(question)
+    rows = query_document_embeddings(db, question_embedding, top_k=top_k)
+    prompt = build_assistant_prompt(
+        question=question,
+        user_context=user_context,
+        retrieved_chunks=rows,
+    )
+    answer = complete_prompt(prompt)
+    return answer, [dict(r) for r in rows]
+
+
 @router.post("/query", response_model=AssistantResponse)
 def query_assistant(
     payload: AssistantQueryRequest,
     db: Session = Depends(get_db),
     current_user: User | None = Depends(get_current_user_optional),
 ):
-    if not settings.OPENAI_API_KEY:
-        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                            detail="OpenAI API key is not configured")
+    question = payload.question.strip()
+    user_context = _build_user_context(db, current_user)
 
-    try:
-        question_embedding = embed_text(payload.question.strip())
-        rows = query_document_embeddings(db, question_embedding, top_k=payload.top_k)
-        prompt = build_assistant_prompt(
-            question=payload.question.strip(),
-            user_context=_build_user_context(db, current_user),
-            retrieved_chunks=rows,
-        )
-        answer = complete_prompt(prompt)
-    except OpenAIError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="The assistant model is temporarily unavailable",
-        ) from exc
+    # ── Strategy 1: Try OpenAI RAG if key is configured ──────────────
+    if settings.OPENAI_API_KEY:
+        try:
+            answer, rows = _try_openai_rag(question, payload.top_k, user_context, db)
+            sources = [
+                AssistantSource(
+                    source=row["source"],
+                    text=row["text"],
+                    similarity=float(row["similarity"]) if row.get("similarity") is not None else None,
+                )
+                for row in rows
+            ] if payload.include_sources else []
+            return AssistantResponse(answer=answer, sources=sources)
+        except OpenAIError as exc:
+            logger.warning(
+                "OpenAI API call failed (%s), falling back to local search.",
+                type(exc).__name__,
+            )
+            # Fall through to local fallback instead of crashing
+
+    # ── Strategy 2: Local keyword-search fallback ────────────────────
+    logger.info("Using local fallback assistant (no OpenAI).")
+    retrieved = local_search(question, top_k=payload.top_k)
+    answer = local_answer(question, user_context, retrieved)
 
     sources = [
         AssistantSource(
-            source=row["source"],
-            text=row["text"],
-            similarity=float(row["similarity"]) if row["similarity"] is not None else None,
+            source=chunk["source"],
+            text=chunk["text"],
+            similarity=chunk.get("similarity"),
         )
-        for row in rows
+        for chunk in retrieved
     ] if payload.include_sources else []
 
     return AssistantResponse(answer=answer, sources=sources)
